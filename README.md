@@ -7,6 +7,7 @@ Small, focused command-line tools for Windows:
 | [`env`](#env) | View, filter, load, set, and persist environment variables |
 | [`tr`](#tr) | Display a directory as a colored tree with optional sizes and counts |
 | [`grep`](#grep) | Search text, files, or directories with regular expressions |
+| [`lc`](#lc) | Count lines in text files, by extension, folder, or file |
 
 All tools are standalone Windows executables. Rust is not required to use a downloaded release.
 
@@ -17,7 +18,7 @@ All tools are standalone Windows executables. Rust is not required to use a down
 3. Extract the ZIP.
 4. Run the extracted `.exe` files from PowerShell or Command Prompt.
 
-The archive contains `env.exe`, `tr.exe`, and `grep.exe`.
+The archive contains `env.exe`, `tr.exe`, `grep.exe`, and `lc.exe`.
 
 You can also run the tools from Cargo's source, as described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -190,6 +191,44 @@ When input is piped to the tool and no paths are given, `grep` reads standard in
 | `-F`, `--filter <TEXT>` | Match file names containing comma-separated text values |
 
 Run `grep --help` for the built-in help.
+
+---
+
+## lc
+
+`lc` counts lines in every text file under a folder. Binary files are detected and skipped, and `.gitignore` is respected, so build output such as `target/` or `node_modules/` isn't counted.
+
+### Examples
+
+```powershell
+lc
+lc C:\Projects\app
+lc -d 2
+lc -f -t 20
+lc -e rs,ts
+lc -E lock,svg -x vendor
+```
+
+- By default, `lc` prints a table of files, lines, blank lines, and size per extension.
+- `-d`/`--depth <N>` shows a tree with line totals per folder, `N` levels deep.
+- `-f`/`--files` lists files sorted by line count; `-t`/`--top <N>` limits the list.
+
+### Options
+
+| Option | Description |
+| --- | --- |
+| `-e`, `--ext <LIST>` | Only count these comma-separated extensions |
+| `-E`, `--exclude-ext <LIST>` | Never count these extensions |
+| `-x`, `--hide-name <LIST>` | Skip files and folders with these exact names |
+| `-a`, `--all` | Include hidden (dot) files and folders |
+| `--no-ignore` | Don't respect `.gitignore` / `.ignore` files |
+| `--max-size <SIZE>` | Skip files bigger than this, e.g. `10M` |
+| `--no-blank` | Don't count blank lines |
+| `--json` | Print the result as JSON |
+| `-c`, `--clean` | Remove colors |
+| `-j`, `--threads <N>` | Number of worker threads |
+
+Run `lc --help` for the built-in help.
 
 ## Contributing
 
