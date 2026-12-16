@@ -176,7 +176,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "env"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "clap",
  "colored",
@@ -197,7 +197,7 @@ dependencies = [
 
 [[package]]
 name = "grep"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "atty",
  "clap",
@@ -251,7 +251,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "lc"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "bytecount",
  "clap",
@@ -424,7 +424,7 @@ dependencies = [
 
 [[package]]
 name = "tr"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "clap",
  "colored",
